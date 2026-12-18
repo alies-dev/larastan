@@ -31,7 +31,7 @@ function test(
 ): void {
     assertType('App\Account', $appUser->accounts()->firstOrCreate([]));
     assertType('App\Account', $appUser->accounts()->createOrFirst([]));
-    assertType('App\Post&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}', $appUser->posts()->create());
+    assertType('App\Post', $appUser->posts()->create());
     assertType('App\Account', $appUser->accounts()->create());
     assertType('App\Account', $appUser->syncableRelation()->create());
     assertType('int', $appUser->accounts()->increment('id'));
@@ -166,20 +166,26 @@ function test(
     assertType('42|(App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot})', $user->roles()->firstOr(fn () => 42));
     assertType('42|(App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot})', $user->roles()->firstOr(callback: fn () => 42));
     assertType('(App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot})|null', $user->roles()->firstWhere('foo'));
-    assertType('App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}', $user->roles()->firstOrNew());
+    assertType('App\Role', $user->roles()->firstOrNew());
     assertType('App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}', $user->roles()->firstOrFail());
     assertType('App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}', $user->roles()->firstOrCreate());
-    assertType('App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}', $user->roles()->create());
+    assertType('App\Role', $user->roles()->create());
     assertType('App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}', $user->roles()->createOrFirst());
     assertType('App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}', $user->roles()->updateOrCreate([]));
-    assertType('App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}', $user->roles()->save(new Role()));
-    assertType('App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}', $user->roles()->saveQuietly(new Role()));
+    assertType('App\Role', $user->roles()->save(new Role()));
+    assertType('App\Role', $user->roles()->saveQuietly(new Role()));
+    // save() hands back the instance it was given, so a pivot the argument already carries is preserved
+    $withPivot = $user->roles()->firstOrFail();
+    assertType('App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}', $user->roles()->save($withPivot));
+    assertType('App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}', $user->roles()->saveQuietly($withPivot));
+    assertType('App\Role', $user->roles()->forceCreate());
+    assertType('App\Role', $user->roles()->forceCreateQuietly());
     $roles = $user->roles()->getResults();
     assertType('App\RoleCollection<int, App\Role>', $user->roles()->saveMany($roles));
     assertType('array<int, App\Role>', $user->roles()->saveMany($roles->all()));
     assertType('App\RoleCollection<int, App\Role>', $user->roles()->saveManyQuietly($roles));
     assertType('array<int, App\Role>', $user->roles()->saveManyQuietly($roles->all()));
-    assertType('array<int, App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}>', $user->roles()->createMany($roles));
+    assertType('array<int, App\Role>', $user->roles()->createMany($roles));
     assertType('array{attached: array, detached: array, updated: array}', $user->roles()->sync($roles));
     assertType('array{attached: array, detached: array, updated: array}', $user->roles()->syncWithoutDetaching($roles));
     assertType('array{attached: array, detached: array, updated: array}', $user->roles()->syncWithPivotValues($roles, []));
