@@ -64,7 +64,7 @@ class BelongsToMany extends Relation
      *
      * @param  array<model-property<TRelatedModel>, mixed>  $attributes
      * @param  array<model-property<TRelatedModel>, mixed>  $values
-     * @return TRelatedModel&object{TAccessor: TPivotModel}
+     * @return TRelatedModel
      */
     public function firstOrNew(array $attributes = [], array $values = []);
 
@@ -358,7 +358,7 @@ class BelongsToMany extends Relation
      * @param  TRelatedModel  $model
      * @param  array<model-string<TPivotModel>, mixed>  $pivotAttributes
      * @param  bool  $touch
-     * @return TRelatedModel&object{TAccessor: TPivotModel}
+     * @return TRelatedModel
      */
     public function save(Model $model, array $pivotAttributes = [], $touch = true);
 
@@ -368,7 +368,7 @@ class BelongsToMany extends Relation
      * @param  TRelatedModel  $model
      * @param  array<model-string<TPivotModel>, mixed>  $pivotAttributes
      * @param  bool  $touch
-     * @return TRelatedModel&object{TAccessor: TPivotModel}
+     * @return TRelatedModel
      */
     public function saveQuietly(Model $model, array $pivotAttributes = [], $touch = true);
 
@@ -378,7 +378,7 @@ class BelongsToMany extends Relation
      * @param  array<model-property<TRelatedModel>, mixed>  $attributes
      * @param  array<string, mixed>  $joining
      * @param  bool  $touch
-     * @return TRelatedModel&object{TAccessor: TPivotModel}
+     * @return TRelatedModel
      */
     public function create(array $attributes = [], array $joining = [], $touch = true);
 
@@ -387,7 +387,46 @@ class BelongsToMany extends Relation
      *
      * @param  iterable<array<model-property<TRelatedModel>, mixed>>  $records
      * @param  array<array-key, mixed>  $joinings
-     * @return array<int, TRelatedModel&object{TAccessor: TPivotModel}>
+     * @return array<int, TRelatedModel>
      */
     public function createMany(iterable $records, array $joinings = []);
+
+    /**
+     * Create a new instance of the related model without raising any events and attach it to the parent model.
+     *
+     * @param  array<model-property<TRelatedModel>, mixed>  $attributes
+     * @param  array<string, mixed>  $joining
+     * @param  bool  $touch
+     * @return TRelatedModel
+     */
+    public function createQuietly(array $attributes = [], array $joining = [], $touch = true);
+
+    /**
+     * Create an array of new instances of the related models without raising any events and attach them to the parent model.
+     *
+     * @param  iterable<array<model-property<TRelatedModel>, mixed>>  $records
+     * @param  array<array-key, mixed>  $joinings
+     * @return array<int, TRelatedModel>
+     */
+    public function createManyQuietly(iterable $records, array $joinings = []);
+
+    /**
+     * Create a new instance of the related model and attach it to the parent model. Allow mass-assignment.
+     *
+     * @param  array<model-property<TRelatedModel>, mixed>  $attributes
+     * @param  array<string, mixed>  $joining
+     * @param  bool  $touch
+     * @return TRelatedModel
+     */
+    public function forceCreate(array $attributes = [], array $joining = [], $touch = true);
+
+    /**
+     * Create a new instance of the related model with mass assignment without raising any events and attach it to the parent model.
+     *
+     * @param  array<model-property<TRelatedModel>, mixed>  $attributes
+     * @param  array<string, mixed>  $joining
+     * @param  bool  $touch
+     * @return TRelatedModel
+     */
+    public function forceCreateQuietly(array $attributes = [], array $joining = [], $touch = true);
 }
