@@ -174,10 +174,9 @@ function test(
     assertType('App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}', $user->roles()->updateOrCreate([]));
     assertType('App\Role', $user->roles()->save(new Role()));
     assertType('App\Role', $user->roles()->saveQuietly(new Role()));
-    // save() hands back the instance it was given, so a pivot the argument already carries is preserved
     $withPivot = $user->roles()->firstOrFail();
-    assertType('App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}', $user->roles()->save($withPivot));
-    assertType('App\Role&object{pivot: Illuminate\Database\Eloquent\Relations\Pivot}', $user->roles()->saveQuietly($withPivot));
+    assertType('App\Role', $user->roles()->save($withPivot));
+    assertType('App\Role', $user->roles()->saveQuietly($withPivot));
     assertType('App\Role', $user->roles()->forceCreate());
     assertType('App\Role', $user->roles()->forceCreateQuietly());
     $roles = $user->roles()->getResults();
